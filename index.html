@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Princess Noam — נדל"ן יוקרה</title>
+
+<!-- Fonts - Hebrew Support -->
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;500;700;900&family=Heebo:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<!-- Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<!-- AOS -->
+<link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css"/>
+<!-- Swiper -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+
+<style>
+:root{
+  --p50:#fff0f7;--p100:#ffe0ef;--p200:#ffb3d6;--p300:#ff80bb;
+  --p400:#f050a0;--p500:#d4307a;--p600:#b0215f;--p700:#8c1548;
+  --dark:#0d0208;--dark2:#1a0512;--gray:#6b7280;--light:#fafafa;
+  --glass:rgba(255,255,255,0.08);--glass-border:rgba(255,255,255,0.15);
+  --radius:18px;--shadow:0 8px 40px rgba(212,48,122,.18);
+  --transition:.3s cubic-bezier(.4,0,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Heebo',sans-serif;
+  background:var(--light);color:var(--dark);overflow-x:hidden;
+  direction:rtl;
+}
+img{max-width:100%;display:block;}
+a{text-decoration:none;color:inherit;}
+
+/* ── PROGRESS BAR ── */
+#progress-bar{
+  position:fixed;top:0;right:0;height:3px;
+  background:linear-gradient(270deg,var(--p300),var(--p500),var(--p700));
+  z-index:9999;width:0%;transition:width .1s linear;
+  box-shadow:0 0 10px var(--p400);
+}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;right:0;left:0;z-index:1000;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 6%;height:76px;
+  background:rgba(255,255,255,0.88);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--p100);
+  transition:all var(--transition);
+}
+nav.scrolled{height:62px;box-shadow:0 4px 24px rgba(212,48,122,.1);}
+.logo{
+  font-family:'Frank Ruhl Libre',serif;font-size:1.7rem;font-weight:900;
+  color:var(--p600);letter-spacing:.01em;
+}
+.logo span{color:var(--dark);}
+.nav-links{display:flex;gap:2rem;list-style:none;align-items:center;}
+.nav-links a{font-size:.9rem;font-weight:500;color:var(--dark);transition:color var(--transition);}
+.nav-links a:hover{color:var(--p500);}
+.nav-cta{
+  background:linear-gradient(135deg,var(--p400),var(--p600));
+  color:#fff!important;padding:.55rem 1.5rem;border-radius:50px;
+  box-shadow:0 4px 16px rgba(212,48,122,.35);
+  transition:transform var(--transition),box-shadow var(--transition)!important;
+}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(212,48,122,.5)!important;}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;}
+.hamburger span{display:block;width:24px;height:2px;background:var(--dark);transition:var(--transition);}
+
+/* ── HERO ── */
+.hero{position:relative;height:100vh;min-height:650px;overflow:hidden;}
+.hero .swiper,.hero .swiper-wrapper,.hero .swiper-slide{height:100%;}
+.hero .swiper-slide{position:relative;overflow:hidden;}
+.hero .swiper-slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 6s ease;}
+.swiper-slide-active img{transform:scale(1);}
+.slide-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(140,21,72,.55) 0%,rgba(13,2,8,.65) 100%);
+}
+.hero-content{
+  position:absolute;inset:0;z-index:10;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:0 5%;
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:var(--glass);border:1px solid var(--glass-border);
+  color:var(--p200);font-size:.8rem;font-weight:600;
+  letter-spacing:.08em;
+  padding:.4rem 1.2rem;border-radius:50px;margin-bottom:1.5rem;
+  backdrop-filter:blur(8px);
+  animation:fadeDown .8s ease .2s both;
+}
+.hero h1{
+  font-family:'Frank Ruhl Libre',serif;
+  font-size:clamp(2.8rem,7vw,5.2rem);font-weight:900;
+  color:#fff;line-height:1.15;margin-bottom:1.3rem;
+  animation:fadeUp .9s ease .4s both;
+}
+.hero h1 em{font-style:normal;color:var(--p200);}
+.hero p{
+  font-size:1.1rem;color:rgba(255,255,255,.78);max-width:560px;
+  line-height:1.8;margin-bottom:2.5rem;font-weight:300;
+  animation:fadeUp .9s ease .6s both;
+}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;animation:fadeUp .9s ease .8s both;}
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:.88rem 2.2rem;border-radius:50px;font-weight:700;
+  font-size:.95rem;cursor:pointer;border:none;transition:all var(--transition);
+  font-family:'Heebo',sans-serif;
+}
+.btn-primary{background:linear-gradient(135deg,var(--p400),var(--p600));color:#fff;box-shadow:0 6px 20px rgba(212,48,122,.4);}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(212,48,122,.55);}
+.btn-ghost{background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.5);color:#fff;backdrop-filter:blur(8px);}
+.btn-ghost:hover{background:rgba(255,255,255,.2);}
+.hero-stats{
+  position:absolute;bottom:2.5rem;left:0;right:0;z-index:10;
+  display:flex;justify-content:center;gap:3rem;
+  animation:fadeUp .9s ease 1s both;
+}
+.stat{text-align:center;}
+.stat strong{display:block;font-family:'Frank Ruhl Libre',serif;font-size:2.2rem;font-weight:900;color:var(--p200);}
+.stat span{font-size:.75rem;color:rgba(255,255,255,.65);letter-spacing:.06em;}
+.swiper-button-next,.swiper-button-prev{color:rgba(255,255,255,.7)!important;}
+.swiper-pagination-bullet-active{background:var(--p300)!important;}
+
+/* ── SEARCH ── */
+.search-wrap{background:var(--p50);padding:2rem 6%;display:flex;justify-content:center;}
+.search-card{
+  background:#fff;border-radius:20px;
+  box-shadow:0 8px 40px rgba(212,48,122,.12);
+  padding:1.6rem 2rem;max-width:960px;width:100%;
+}
+.search-tabs{display:flex;gap:.5rem;margin-bottom:1.4rem;}
+.stab{
+  padding:.45rem 1.2rem;border-radius:50px;
+  font-size:.85rem;font-weight:700;cursor:pointer;
+  border:1.5px solid var(--p200);color:var(--p600);
+  transition:all var(--transition);
+}
+.stab.active,.stab:hover{background:var(--p500);color:#fff;border-color:var(--p500);}
+.search-fields{display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:1rem;align-items:end;}
+.sfield label{font-size:.78rem;font-weight:700;color:var(--gray);margin-bottom:.35rem;display:block;}
+.sfield input,.sfield select{
+  width:100%;border:1.5px solid var(--p100);border-radius:10px;
+  padding:.7rem 1rem;font-size:.88rem;font-family:'Heebo',sans-serif;
+  outline:none;transition:border var(--transition);color:var(--dark);background:#fff;
+  direction:rtl;
+}
+.sfield input:focus,.sfield select:focus{border-color:var(--p400);}
+.search-btn{
+  background:linear-gradient(135deg,var(--p400),var(--p600));
+  color:#fff;border:none;border-radius:12px;
+  padding:.75rem 1.6rem;font-weight:700;font-size:.9rem;
+  cursor:pointer;display:flex;align-items:center;gap:.5rem;
+  transition:all var(--transition);white-space:nowrap;
+  box-shadow:0 4px 16px rgba(212,48,122,.35);
+  font-family:'Heebo',sans-serif;
+}
+.search-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(212,48,122,.5);}
+#search-count{margin-top:.8rem;font-size:.85rem;color:var(--gray);min-height:1.2em;}
+
+/* ── SECTION SHARED ── */
+section{padding:6rem 6%;}
+.sec-label{font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--p500);margin-bottom:.6rem;}
+.sec-title{font-family:'Frank Ruhl Libre',serif;font-size:clamp(2rem,4vw,3rem);font-weight:900;line-height:1.2;margin-bottom:.7rem;}
+.sec-sub{color:var(--gray);font-size:.95rem;max-width:500px;line-height:1.8;}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3rem;flex-wrap:wrap;gap:1rem;}
+.view-all{
+  display:inline-flex;align-items:center;gap:.4rem;
+  font-size:.85rem;font-weight:700;color:var(--p600);
+  border:1.5px solid var(--p200);border-radius:50px;
+  padding:.5rem 1.3rem;transition:all var(--transition);
+}
+.view-all:hover{background:var(--p500);color:#fff;border-color:var(--p500);}
+
+/* ── FILTER CHIPS ── */
+.filter-chips{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:2.2rem;}
+.chip{
+  padding:.4rem 1.1rem;border-radius:50px;
+  font-size:.82rem;font-weight:700;cursor:pointer;
+  border:1.5px solid var(--p200);color:var(--p700);
+  transition:all var(--transition);
+}
+.chip.active,.chip:hover{background:var(--p500);color:#fff;border-color:var(--p500);}
+
+/* ── LISTINGS ── */
+#listings{background:#fff;}
+.listings-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:2rem;}
+.card{
+  border-radius:var(--radius);overflow:hidden;background:#fff;
+  box-shadow:0 2px 20px rgba(0,0,0,.07);
+  transition:transform var(--transition),box-shadow var(--transition);
+}
+.card:hover{transform:translateY(-8px);box-shadow:var(--shadow);}
+.card-img{position:relative;height:230px;overflow:hidden;}
+.card-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;}
+.card:hover .card-img img{transform:scale(1.07);}
+/* Card inner swiper */
+.card-swiper{width:100%;height:100%;}
+.card-swiper .swiper-slide img{transform:none!important;}
+.card-swiper .swiper-pagination-bullet{background:#fff;opacity:.7;}
+.card-swiper .swiper-pagination-bullet-active{background:var(--p300);opacity:1;}
+.card-badge{
+  position:absolute;top:1rem;right:1rem;
+  font-size:.72rem;font-weight:700;
+  padding:.3rem .85rem;border-radius:50px;
+  background:linear-gradient(135deg,var(--p400),var(--p600));color:#fff;
+}
+.card-badge.rent{background:linear-gradient(135deg,var(--p600),var(--p700));}
+.card-badge.sold{background:rgba(26,5,18,.8);}
+.card-badge.new-proj{background:linear-gradient(135deg,#f59e0b,#ef4444);}
+.card-actions{
+  position:absolute;top:1rem;left:1rem;
+  display:flex;flex-direction:column;gap:.5rem;
+}
+.icon-btn{
+  width:36px;height:36px;border-radius:50%;
+  background:rgba(255,255,255,.92);border:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.9rem;transition:all var(--transition);
+  box-shadow:0 2px 8px rgba(0,0,0,.15);
+}
+.icon-btn:hover{background:var(--p100);transform:scale(1.1);}
+.icon-btn.liked{color:var(--p500);}
+.card-body{padding:1.4rem 1.5rem 1rem;}
+.card-price{font-family:'Frank Ruhl Libre',serif;font-size:1.65rem;font-weight:900;color:var(--p600);margin-bottom:.25rem;}
+.card-title{font-weight:700;font-size:1rem;margin-bottom:.25rem;}
+.card-loc{font-size:.82rem;color:var(--gray);display:flex;align-items:center;gap:.3rem;margin-bottom:1rem;}
+.card-feats{display:flex;gap:1rem;flex-wrap:wrap;border-top:1px solid var(--p100);padding-top:.9rem;}
+.feat{font-size:.78rem;color:var(--gray);display:flex;align-items:center;gap:.3rem;}
+.card-footer{display:flex;justify-content:space-between;align-items:center;padding:.8rem 1.5rem 1.2rem;}
+.agent-mini{display:flex;align-items:center;gap:.5rem;}
+.agent-mini img{width:28px;height:28px;border-radius:50%;object-fit:cover;border:2px solid var(--p200);}
+.agent-mini span{font-size:.75rem;color:var(--gray);}
+.card-tag{font-size:.7rem;color:var(--p500);font-weight:700;background:var(--p50);padding:.2rem .65rem;border-radius:20px;}
+
+/* ── STATS BAND ── */
+.stats-band{background:linear-gradient(135deg,var(--dark2),var(--p700));padding:4rem 6%;}
+.stats-inner{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;max-width:1100px;margin:0 auto;}
+.stat-item{text-align:center;}
+.stat-item .num{font-family:'Frank Ruhl Libre',serif;font-size:3.2rem;font-weight:900;color:var(--p200);display:block;}
+.stat-item .label{font-size:.82rem;color:rgba(255,255,255,.6);}
+.stat-item .icon{font-size:1.8rem;margin-bottom:.6rem;display:block;}
+
+/* ── CALCULATOR ── */
+#calc{background:var(--p50);}
+.calc-wrap{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;}
+.calc-form{background:#fff;border-radius:var(--radius);padding:2.5rem;box-shadow:0 4px 24px rgba(212,48,122,.1);}
+.calc-form h3{font-family:'Frank Ruhl Libre',serif;font-size:1.6rem;font-weight:900;margin-bottom:1.6rem;}
+.range-group{margin-bottom:1.5rem;}
+.range-group label{font-size:.85rem;font-weight:700;display:flex;justify-content:space-between;margin-bottom:.5rem;}
+.range-group label span{color:var(--p500);font-size:.9rem;}
+input[type=range]{
+  width:100%;appearance:none;height:5px;
+  background:linear-gradient(90deg,var(--p400) var(--pct,50%),var(--p100) var(--pct,50%));
+  border-radius:10px;outline:none;cursor:pointer;
+}
+input[type=range]::-webkit-slider-thumb{
+  appearance:none;width:20px;height:20px;border-radius:50%;
+  background:var(--p500);border:3px solid #fff;
+  box-shadow:0 2px 8px rgba(212,48,122,.4);cursor:pointer;
+}
+.calc-result{background:linear-gradient(135deg,var(--dark2),var(--p700));border-radius:var(--radius);padding:2.5rem;color:#fff;}
+.calc-result h3{font-family:'Frank Ruhl Libre',serif;font-size:1.6rem;color:var(--p200);margin-bottom:1.5rem;font-weight:900;}
+.result-row{display:flex;justify-content:space-between;padding:.8rem 0;border-bottom:1px solid rgba(255,255,255,.1);}
+.result-row:last-child{border:none;}
+.result-row .rlabel{font-size:.85rem;color:rgba(255,255,255,.65);}
+.result-row .rval{font-weight:700;color:#fff;}
+.monthly-big{text-align:center;margin:1.5rem 0;}
+.monthly-big .num{font-family:'Frank Ruhl Libre',serif;font-size:3rem;color:var(--p200);font-weight:900;}
+.monthly-big .sub{font-size:.82rem;color:rgba(255,255,255,.55);}
+
+/* ── WHY US ── */
+#why{background:#fff;}
+.why-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.8rem;}
+.why-card{
+  background:var(--p50);border-radius:var(--radius);
+  padding:2.2rem 2rem;border:1px solid var(--p100);
+  transition:all var(--transition);position:relative;overflow:hidden;
+}
+.why-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,var(--p400),var(--p600));
+  opacity:0;transition:opacity var(--transition);
+}
+.why-card:hover::before{opacity:1;}
+.why-card:hover .why-icon,.why-card:hover h3,.why-card:hover p{position:relative;z-index:1;color:#fff!important;}
+.why-card:hover .why-icon{background:rgba(255,255,255,.15)!important;}
+.why-icon{width:60px;height:60px;background:var(--p100);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin-bottom:1.3rem;transition:all var(--transition);position:relative;z-index:1;}
+.why-card h3{font-weight:700;font-size:1.05rem;margin-bottom:.5rem;position:relative;z-index:1;transition:color var(--transition);}
+.why-card p{font-size:.88rem;color:var(--gray);line-height:1.75;position:relative;z-index:1;transition:color var(--transition);}
+
+/* ── GALLERY ── */
+#gallery{background:var(--p50);}
+.masonry{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:180px;gap:1rem;border-radius:20px;overflow:hidden;}
+.masonry-item{overflow:hidden;cursor:pointer;position:relative;}
+.masonry-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease,filter .3s;}
+.masonry-item:hover img{transform:scale(1.06);filter:brightness(.85);}
+.masonry-item:hover .moverlay{opacity:1;}
+.moverlay{position:absolute;inset:0;background:rgba(140,21,72,.5);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity var(--transition);}
+.moverlay i{color:#fff;font-size:1.8rem;}
+.masonry-item.tall{grid-row:span 2;}
+.masonry-item.wide{grid-column:span 2;}
+
+/* ── TESTIMONIALS ── */
+#testimonials{background:linear-gradient(135deg,var(--dark2) 0%,var(--p700) 100%);}
+#testimonials .sec-label{color:var(--p300);}
+#testimonials .sec-title{color:#fff;}
+.tswiper{padding-bottom:3rem!important;}
+.tcard{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:var(--radius);padding:2.2rem 2rem;backdrop-filter:blur(10px);}
+.stars{color:#fbbf24;font-size:.95rem;margin-bottom:1rem;letter-spacing:.05em;}
+.tcard p{font-size:.92rem;color:rgba(255,255,255,.83);line-height:1.8;margin-bottom:1.5rem;}
+.tauthor{display:flex;align-items:center;gap:.8rem;}
+.tauthor img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--p300);}
+.tname{font-weight:700;font-size:.9rem;color:#fff;}
+.trole{font-size:.76rem;color:rgba(255,255,255,.55);}
+
+/* ── TEAM ── */
+#team{background:#fff;}
+.team-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2rem;}
+.team-card{text-align:center;}
+.team-img{position:relative;width:140px;height:140px;border-radius:50%;margin:0 auto 1.2rem;overflow:hidden;border:3px solid var(--p200);}
+.team-img img{width:100%;height:100%;object-fit:cover;}
+.team-overlay{position:absolute;inset:0;border-radius:50%;background:rgba(140,21,72,.75);display:flex;align-items:center;justify-content:center;gap:.6rem;opacity:0;transition:opacity var(--transition);}
+.team-card:hover .team-overlay{opacity:1;}
+.team-overlay a{color:#fff;font-size:1rem;transition:transform var(--transition);}
+.team-overlay a:hover{transform:scale(1.2);}
+.team-card h3{font-weight:700;font-size:1rem;margin-bottom:.2rem;}
+.team-card span{font-size:.82rem;color:var(--p500);}
+
+/* ── CONTACT ── */
+#contact{background:var(--p50);}
+.contact-wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:4rem;align-items:start;}
+.contact-info p{color:var(--gray);line-height:1.8;margin-bottom:2rem;}
+.info-row{display:flex;gap:.9rem;margin-bottom:1.2rem;align-items:flex-start;}
+.info-ic{width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,var(--p300),var(--p500));flex-shrink:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1rem;}
+.info-row strong{display:block;font-size:.83rem;margin-bottom:.1rem;}
+.info-row span{font-size:.88rem;color:var(--gray);}
+.cform{background:#fff;border-radius:var(--radius);padding:2.8rem 2.4rem;box-shadow:0 6px 30px rgba(212,48,122,.1);}
+.cform h3{font-family:'Frank Ruhl Libre',serif;font-size:1.6rem;font-weight:900;margin-bottom:1.6rem;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.fg{margin-bottom:1.2rem;}
+.fg label{font-size:.78rem;font-weight:700;color:var(--dark);margin-bottom:.4rem;display:block;}
+.fg input,.fg select,.fg textarea{
+  width:100%;border:1.5px solid var(--p100);border-radius:10px;
+  padding:.78rem 1rem;font-size:.9rem;font-family:'Heebo',sans-serif;
+  background:#fff;outline:none;transition:border var(--transition);color:var(--dark);direction:rtl;
+}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--p400);}
+.fg textarea{min-height:110px;resize:vertical;}
+.submit-btn{
+  width:100%;padding:1.05rem;
+  background:linear-gradient(135deg,var(--p400),var(--p600));
+  color:#fff;border:none;border-radius:50px;
+  font-size:1rem;font-weight:700;cursor:pointer;
+  box-shadow:0 6px 20px rgba(212,48,122,.4);
+  transition:all var(--transition);display:flex;align-items:center;justify-content:center;gap:.5rem;
+  font-family:'Heebo',sans-serif;
+}
+.submit-btn:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(212,48,122,.55);}
+
+/* ── FOOTER ── */
+footer{background:var(--dark);color:rgba(255,255,255,.7);padding:4rem 6% 2rem;}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2.5rem;margin-bottom:3rem;}
+.flogo{font-family:'Frank Ruhl Libre',serif;font-size:1.6rem;font-weight:900;color:var(--p300);margin-bottom:.8rem;}
+.fabout{font-size:.85rem;line-height:1.8;margin-bottom:1.3rem;}
+.socials{display:flex;gap:.6rem;}
+.soc{width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.07);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.9rem;transition:all var(--transition);}
+.soc:hover{background:var(--p600);transform:translateY(-2px);}
+.fcol h4{color:#fff;font-size:.9rem;font-weight:700;margin-bottom:1rem;}
+.fcol ul{list-style:none;}
+.fcol li{margin-bottom:.55rem;}
+.fcol a{font-size:.84rem;color:rgba(255,255,255,.6);transition:color var(--transition);}
+.fcol a:hover{color:var(--p300);}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:1.6rem;display:flex;justify-content:space-between;align-items:center;font-size:.81rem;flex-wrap:wrap;gap:.5rem;}
+
+/* ── FLOATING BUTTONS ── */
+.fab-group{position:fixed;bottom:2rem;left:2rem;display:flex;flex-direction:column;gap:.8rem;z-index:900;align-items:flex-start;}
+.fab{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.3rem;cursor:pointer;border:none;box-shadow:0 4px 18px rgba(0,0,0,.25);transition:all var(--transition);color:#fff;}
+.fab-wa{background:#25D366;}
+.fab-wa:hover{transform:scale(1.12);box-shadow:0 8px 28px rgba(37,211,102,.5);}
+.fab-chat{background:linear-gradient(135deg,var(--p400),var(--p700));}
+.fab-chat:hover{transform:scale(1.12);box-shadow:0 8px 28px rgba(212,48,122,.5);}
+.fab-top{background:rgba(255,255,255,.9);color:var(--p600);border:1.5px solid var(--p200);opacity:0;pointer-events:none;transition:opacity .3s;}
+.fab-top.show{opacity:1;pointer-events:all;}
+
+/* ── CHAT WIDGET ── */
+.chat-widget{
+  position:fixed;bottom:6rem;left:2rem;
+  width:340px;background:#fff;border-radius:20px;
+  box-shadow:0 10px 50px rgba(0,0,0,.2);z-index:901;
+  transform:scale(0) translateY(20px);transform-origin:bottom left;
+  transition:all var(--transition);opacity:0;pointer-events:none;
+}
+.chat-widget.open{transform:scale(1) translateY(0);opacity:1;pointer-events:all;}
+.chat-head{background:linear-gradient(135deg,var(--p400),var(--p700));border-radius:20px 20px 0 0;padding:1.2rem 1.5rem;display:flex;align-items:center;gap:.8rem;}
+.chat-avatar{width:42px;height:42px;border-radius:50%;overflow:hidden;border:2px solid rgba(255,255,255,.4);}
+.chat-avatar img{width:100%;height:100%;object-fit:cover;}
+.chat-head-info .cname{font-weight:700;color:#fff;font-size:.95rem;}
+.chat-head-info .cstatus{font-size:.75rem;color:rgba(255,255,255,.75);display:flex;align-items:center;gap:.3rem;}
+.cstatus::before{content:'';width:7px;height:7px;background:#4ade80;border-radius:50%;display:inline-block;}
+.chat-close{margin-right:auto;background:none;border:none;color:rgba(255,255,255,.8);cursor:pointer;font-size:1.1rem;}
+.chat-messages{padding:1.2rem;height:240px;overflow-y:auto;display:flex;flex-direction:column;gap:.8rem;}
+.cmsg{max-width:82%;font-size:.84rem;line-height:1.6;padding:.65rem .9rem;border-radius:14px;}
+.cmsg.bot{background:var(--p50);color:var(--dark);border-radius:14px 4px 14px 14px;align-self:flex-end;}
+.cmsg.user{background:linear-gradient(135deg,var(--p400),var(--p600));color:#fff;margin-right:auto;border-radius:4px 14px 14px 14px;}
+.chat-input-row{display:flex;gap:.5rem;padding:.9rem 1rem;border-top:1px solid var(--p100);}
+.chat-input-row input{flex:1;border:1.5px solid var(--p100);border-radius:10px;padding:.6rem .9rem;font-size:.85rem;font-family:'Heebo',sans-serif;outline:none;transition:border var(--transition);direction:rtl;}
+.chat-input-row input:focus{border-color:var(--p400);}
+.chat-send{background:linear-gradient(135deg,var(--p400),var(--p600));color:#fff;border:none;border-radius:10px;padding:.6rem .9rem;cursor:pointer;font-size:.9rem;transition:all var(--transition);}
+.chat-send:hover{opacity:.85;}
+.chat-quick{display:flex;flex-wrap:wrap;gap:.4rem;padding:0 1rem .8rem;justify-content:flex-end;}
+.qbtn{font-size:.74rem;padding:.3rem .75rem;border-radius:50px;border:1px solid var(--p200);color:var(--p600);background:var(--p50);cursor:pointer;transition:all var(--transition);}
+.qbtn:hover{background:var(--p500);color:#fff;border-color:var(--p500);}
+
+/* ── POPUP ── */
+.popup-overlay{position:fixed;inset:0;background:rgba(13,2,8,.65);z-index:2000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s;backdrop-filter:blur(4px);}
+.popup-overlay.show{opacity:1;pointer-events:all;}
+.popup{background:#fff;border-radius:24px;max-width:440px;width:90%;overflow:hidden;transform:scale(.9);transition:transform .3s;box-shadow:0 20px 60px rgba(0,0,0,.3);}
+.popup-overlay.show .popup{transform:scale(1);}
+.popup-img{height:200px;overflow:hidden;}
+.popup-img img{width:100%;height:100%;object-fit:cover;}
+.popup-body{padding:2rem 2.2rem;}
+.popup-body h3{font-family:'Frank Ruhl Libre',serif;font-size:1.8rem;font-weight:900;margin-bottom:.6rem;}
+.popup-body p{font-size:.88rem;color:var(--gray);line-height:1.75;margin-bottom:1.4rem;}
+.popup-input{display:flex;gap:.5rem;margin-bottom:.8rem;}
+.popup-input input{flex:1;border:1.5px solid var(--p200);border-radius:10px;padding:.7rem 1rem;font-size:.88rem;font-family:'Heebo',sans-serif;outline:none;direction:rtl;}
+.popup-input input:focus{border-color:var(--p400);}
+.popup-dismiss{display:block;text-align:center;font-size:.8rem;color:var(--gray);cursor:pointer;margin-top:.5rem;}
+.popup-dismiss:hover{color:var(--p500);}
+.popup-close{position:absolute;top:1rem;left:1rem;background:rgba(255,255,255,.9);border:none;width:32px;height:32px;border-radius:50%;font-size:.85rem;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.15);}
+
+/* ── LIGHTBOX ── */
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:3000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s;}
+.lightbox.show{opacity:1;pointer-events:all;}
+.lightbox img{max-width:90vw;max-height:90vh;border-radius:12px;object-fit:contain;}
+.lb-close{position:absolute;top:1.5rem;left:1.5rem;background:rgba(255,255,255,.1);border:none;color:#fff;font-size:1.4rem;width:44px;height:44px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeDown{from{opacity:0;transform:translateY(-20px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1000px){
+  .search-fields{grid-template-columns:1fr 1fr;}.search-btn{grid-column:span 2;}
+  .calc-wrap,.contact-wrap{grid-template-columns:1fr;gap:2.5rem;}
+  .footer-top{grid-template-columns:1fr 1fr;}
+  .stats-inner{grid-template-columns:repeat(2,1fr);}
+}
+@media(max-width:700px){
+  .nav-links{display:none;}.hamburger{display:flex;}
+  .hero-stats{gap:1.3rem;bottom:1.5rem;}
+  .masonry{grid-template-columns:1fr 1fr;grid-auto-rows:150px;}
+  .masonry-item.wide{grid-column:span 2;}
+  .form-row{grid-template-columns:1fr;}
+  .footer-top{grid-template-columns:1fr;}
+  .chat-widget{width:calc(100vw - 2rem);left:1rem;}
+  .fab-group{left:1rem;}
+}
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<!-- ══ NAV ══ -->
+<nav id="navbar">
+  <div class="logo">Princess<span> Noam</span></div>
+  <ul class="nav-links">
+    <li><a href="#listings">נכסים</a></li>
+    <li><a href="#calc">מחשבון משכנתא</a></li>
+    <li><a href="#why">אודות</a></li>
+    <li><a href="#gallery">גלריה</a></li>
+    <li><a href="#team">הצוות</a></li>
+    <li><a href="#testimonials">המלצות</a></li>
+    <li><a href="https://wa.me/972525402401?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%A0%D7%95%D7%A2%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%9C%D7%92%D7%91%D7%99%20%D7%94%D7%A0%D7%9B%D7%A1%D7%99%D7%9D%20%D7%A9%D7%9C%D7%9A" target="_blank" class="nav-cta"><i class="fab fa-whatsapp"></i> צרו קשר</a></li>
+  </ul>
+  <div class="hamburger" id="ham"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero" id="home">
+  <div class="swiper hero-swiper">
+    <div class="swiper-wrapper">
+      <div class="swiper-slide">
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1800&q=80" alt="נכס 1"/>
+        <div class="slide-overlay"></div>
+      </div>
+      <div class="swiper-slide">
+        <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=1800&q=80" alt="נכס 2"/>
+        <div class="slide-overlay"></div>
+      </div>
+      <div class="swiper-slide">
+        <img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=1800&q=80" alt="נכס 3"/>
+        <div class="slide-overlay"></div>
+      </div>
+      <div class="swiper-slide">
+        <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=1800&q=80" alt="נכס 4"/>
+        <div class="slide-overlay"></div>
+      </div>
+    </div>
+    <div class="swiper-button-next"></div>
+    <div class="swiper-button-prev"></div>
+    <div class="swiper-pagination"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-eyebrow"><i class="fas fa-crown"></i> נדל"ן יוקרה פרמיום</div>
+    <h1>מצאו את <em>בית חלומותיכם</em><br/>עם פרינסס נועם</h1>
+    <p style="font-size:1.3rem;font-weight:600;color:var(--p200);margin-bottom:.6rem;font-family:'Frank Ruhl Libre',serif;">נועם ליז — הכתובת לשינוי הכתובת שלך</p>
+    <p>נכסי יוקרה בלעדיים, ליווי אישי ושירות ברמה הגבוהה ביותר — כי מגיע לכם רק המעולה.</p>
+    <div class="hero-btns">
+      <a href="#listings" class="btn btn-primary"><i class="fas fa-search"></i> לנכסים שלנו</a>
+      <a href="#contact" class="btn btn-ghost"><i class="fas fa-calendar"></i> קבעו סיור</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><strong>500+</strong><span>נכסים שנמכרו</span></div>
+    <div class="stat"><strong>98%</strong><span>שביעות רצון</span></div>
+    <div class="stat"><strong>15+</strong><span>שנות ניסיון</span></div>
+    <div class="stat"><strong>₪2 מיליארד+</strong><span>בעסקאות</span></div>
+  </div>
+</section>
+
+<!-- ══ SMART SEARCH ══ -->
+<div class="search-wrap">
+  <div class="search-card" data-aos="fade-up" data-aos-duration="700">
+    <div class="search-tabs">
+      <div class="stab active" data-tab="buy">רכישה</div>
+      <div class="stab" data-tab="rent">שכירות</div>
+      <div class="stab" data-tab="invest">השקעה</div>
+      <div class="stab" data-tab="new">פרויקטים חדשים</div>
+    </div>
+    <div class="search-fields">
+      <div class="sfield">
+        <label>מיקום</label>
+        <input type="text" id="loc-input" placeholder="עיר, שכונה או כתובת…"/>
+      </div>
+      <div class="sfield">
+        <label>סוג נכס</label>
+        <select id="type-filter">
+          <option value="">כל הסוגים</option>
+          <option value="villa">וילה</option>
+          <option value="apartment">דירה</option>
+          <option value="penthouse">פנטהאוס</option>
+          <option value="duplex">דופלקס</option>
+          <option value="estate">אחוזה</option>
+        </select>
+      </div>
+      <div class="sfield">
+        <label>טווח מחירים</label>
+        <select id="price-filter">
+          <option value="">כל המחירים</option>
+          <option value="1">עד ₪1 מיליון</option>
+          <option value="2">₪1M – ₪3M</option>
+          <option value="3">₪3M – ₪6M</option>
+          <option value="4">₪6M ומעלה</option>
+        </select>
+      </div>
+      <div class="sfield">
+        <label>חדרים</label>
+        <select id="beds-filter">
+          <option value="">כל הגדלים</option>
+          <option value="2">2+</option>
+          <option value="3">3+</option>
+          <option value="4">4+</option>
+          <option value="5">5+</option>
+          <option value="6">6+</option>
+        </select>
+      </div>
+      <button class="search-btn" id="search-trigger">
+        <i class="fas fa-search"></i> חיפוש
+      </button>
+    </div>
+    <div id="search-count"></div>
+  </div>
+</div>
+
+<!-- ══ LISTINGS ══ -->
+<section id="listings">
+  <div class="sec-head" data-aos="fade-up">
+    <div>
+      <p class="sec-label">✦ נכסים מובחרים</p>
+      <h2 class="sec-title">בתים יוצאי דופן,<br/>חיים ברמה אחרת</h2>
+      <p class="sec-sub">נכסי יוקרה נבחרים במיקומים הכי מבוקשים בישראל.</p>
+    </div>
+    <a href="#" class="view-all">כל הנכסים <i class="fas fa-arrow-left"></i></a>
+  </div>
+
+  <div class="listings-grid" id="listings-grid">
+
+    <!-- נכס 1: חרמון 9 אור יהודה -->
+    <div class="card" data-aos="fade-up" data-aos-delay="0"
+      data-type="apartment" data-status="sale" data-price="0" data-beds="0" data-loc="אור יהודה">
+      <div class="card-img">
+        <!-- Swiper inside card -->
+        <div class="swiper card-swiper">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide"><img src="images/charmon/1.jpg" alt="חרמון 9 אור יהודה"/></div>
+          </div>
+        </div>
+        <span class="card-badge">למכירה</span>
+        <div class="card-actions">
+          <button class="icon-btn fav-btn" title="שמור"><i class="far fa-heart"></i></button>
+          <button class="icon-btn" title="שתף"><i class="fas fa-share-alt"></i></button>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-title" style="font-size:1.15rem;font-weight:800;">חרמון 9, אור יהודה</div>
+        <div class="card-loc"><i class="fas fa-map-marker-alt" style="color:var(--p400)"></i> אור יהודה</div>
+        <div class="card-feats">
+          <span class="feat"><i class="fas fa-phone" style="color:var(--p400)"></i> צרו קשר לפרטים</span>
+        </div>
+      </div>
+      <div class="card-footer">
+        <div class="agent-mini">
+          <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=80&q=80" alt="סוכן"/>
+          <span>נועם ליז איינמר</span>
+        </div>
+        <a href="https://wa.me/972525402401?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%A0%D7%95%D7%A2%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%9C%D7%92%D7%91%D7%99%20%D7%94%D7%A0%D7%9B%D7%A1%20%D7%91%D7%A8%D7%97%D7%95%D7%91%20%D7%97%D7%A8%D7%9E%D7%95%D7%9F%209%20%D7%90%D7%95%D7%A8%20%D7%99%D7%94%D7%95%D7%93%D7%94" target="_blank" class="card-tag" style="cursor:pointer;background:var(--p500);color:#fff;display:flex;align-items:center;gap:.3rem;"><i class="fab fa-whatsapp"></i> לפרטים</a>
+      </div>
+    </div>
+
+    <!-- נכס 2: יהושוע באום 6 קריית אונו -->
+    <div class="card" data-aos="fade-up" data-aos-delay="100"
+      data-type="apartment" data-status="sale" data-price="0" data-beds="0" data-loc="קריית אונו">
+      <div class="card-img">
+        <div class="swiper card-swiper">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide"><img src="images/yehoshua/1.jpg" alt="יהושוע באום 6"/></div>
+            <div class="swiper-slide"><img src="images/yehoshua/2.jpg" alt="יהושוע באום 6"/></div>
+            <div class="swiper-slide"><img src="images/yehoshua/3.jpg" alt="יהושוע באום 6"/></div>
+            <div class="swiper-slide"><img src="images/yehoshua/4.jpg" alt="יהושוע באום 6"/></div>
+          </div>
+          <div class="swiper-pagination"></div>
+        </div>
+        <span class="card-badge">למכירה</span>
+        <div class="card-actions">
+          <button class="icon-btn fav-btn"><i class="far fa-heart"></i></button>
+          <button class="icon-btn"><i class="fas fa-share-alt"></i></button>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-title" style="font-size:1.15rem;font-weight:800;">יהושוע באום 6, קריית אונו</div>
+        <div class="card-loc"><i class="fas fa-map-marker-alt" style="color:var(--p400)"></i> שכונת רייספלד, קריית אונו</div>
+        <p style="font-size:.83rem;color:var(--gray);line-height:1.65;margin-bottom:.9rem;">
+          דירת 4 חדרים משפחתית ושמורה, כ-100 מ"ר בנוי + מרפסת כ-12 מ"ר. מוארת עם כיווני אוויר מזרח וצפון. בית חכם, מיזוג מיני מרכזי, מחסן ו-2 חניות. גמישות במחיר לסגירה מהירה.
+        </p>
+        <div class="card-feats">
+          <span class="feat"><i class="fas fa-bed" style="color:var(--p400)"></i> 4 חדרים</span>
+          <span class="feat"><i class="fas fa-vector-square" style="color:var(--p400)"></i> ~100 מ"ר</span>
+          <span class="feat"><i class="fas fa-solar-panel" style="color:var(--p400)"></i> מרפסת 12 מ"ר</span>
+          <span class="feat"><i class="fas fa-car" style="color:var(--p400)"></i> 2 חניות</span>
+          <span class="feat"><i class="fas fa-home" style="color:var(--p400)"></i> בית חכם</span>
+          <span class="feat"><i class="fas fa-snowflake" style="color:var(--p400)"></i> מיזוג מרכזי</span>
+        </div>
+      </div>
+      <div class="card-footer">
+        <div class="agent-mini">
+          <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=80&q=80" alt="סוכן"/>
+          <span>נועם ליז איינמר</span>
+        </div>
+        <a href="https://wa.me/972525402401?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%A0%D7%95%D7%A2%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%9C%D7%92%D7%91%D7%99%20%D7%94%D7%A0%D7%9B%D7%A1%20%D7%91%D7%A8%D7%97%D7%95%D7%91%20%D7%99%D7%94%D7%95%D7%A9%D7%95%D7%A2%20%D7%91%D7%90%D7%95%D7%9D%206%20%D7%A7%D7%A8%D7%99%D7%99%D7%AA%20%D7%90%D7%95%D7%A0%D7%95" target="_blank" class="card-tag" style="cursor:pointer;background:var(--p500);color:#fff;display:flex;align-items:center;gap:.3rem;"><i class="fab fa-whatsapp"></i> לפרטים</a>
+      </div>
+    </div>
+
+    <!-- נכס 3: יצחק רבין 28 -->
+    <div class="card" data-aos="fade-up" data-aos-delay="200"
+      data-type="apartment" data-status="sale" data-price="0" data-beds="0" data-loc="יצחק רבין">
+      <div class="card-img">
+        <div class="swiper card-swiper">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide"><img src="images/rabin/1.jpg" alt="יצחק רבין 28"/></div>
+            <div class="swiper-slide"><img src="images/rabin/2.jpg" alt="יצחק רבין 28"/></div>
+            <div class="swiper-slide"><img src="images/rabin/3.jpg" alt="יצחק רבין 28"/></div>
+            <div class="swiper-slide"><img src="images/rabin/4.jpg" alt="יצחק רבין 28"/></div>
+            <div class="swiper-slide"><img src="images/rabin/5.jpg" alt="יצחק רבין 28"/></div>
+          </div>
+          <div class="swiper-pagination"></div>
+        </div>
+        <span class="card-badge">למכירה</span>
+        <div class="card-actions">
+          <button class="icon-btn fav-btn"><i class="far fa-heart"></i></button>
+          <button class="icon-btn"><i class="fas fa-share-alt"></i></button>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-badge" style="position:static;display:inline-block;margin-bottom:.6rem;background:linear-gradient(135deg,#b0215f,#8c1548);">בלעדיות ✦</div>
+        <div class="card-title" style="font-size:1.15rem;font-weight:800;">יצחק רבין, פסגת אונו — קריית אונו</div>
+        <div class="card-loc"><i class="fas fa-map-marker-alt" style="color:var(--p400)"></i> שכונת פסגת אונו, קריית אונו</div>
+        <p style="font-size:.83rem;color:var(--gray);line-height:1.65;margin-bottom:.9rem;">
+          דירת 4 חדרים מרווחת, כ-100 מ"ר בנוי. מרפסת שמש גדולה 20 מ"ר הפונה לגינה ירוקה ושקטה. דירה עורפית, מוארת, קומה ראשונה. מתאימה למגורים ולהשקעה.
+        </p>
+        <div class="card-feats">
+          <span class="feat"><i class="fas fa-bed" style="color:var(--p400)"></i> 4 חדרים</span>
+          <span class="feat"><i class="fas fa-vector-square" style="color:var(--p400)"></i> ~100 מ"ר</span>
+          <span class="feat"><i class="fas fa-sun" style="color:var(--p400)"></i> מרפסת 20 מ"ר</span>
+          <span class="feat"><i class="fas fa-car" style="color:var(--p400)"></i> 2 חניות</span>
+          <span class="feat"><i class="fas fa-warehouse" style="color:var(--p400)"></i> מחסן</span>
+          <span class="feat"><i class="fas fa-building" style="color:var(--p400)"></i> קומה 1</span>
+        </div>
+      </div>
+      <div class="card-footer">
+        <div class="agent-mini">
+          <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=80&q=80" alt="סוכן"/>
+          <span>נועם ליז איינמר</span>
+        </div>
+        <a href="https://wa.me/972525402401?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%A0%D7%95%D7%A2%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%9C%D7%92%D7%91%D7%99%20%D7%94%D7%A0%D7%9B%D7%A1%20%D7%91%D7%A8%D7%97%D7%95%D7%91%20%D7%99%D7%A6%D7%97%D7%A7%20%D7%A8%D7%91%D7%99%D7%9F%2028%20%D7%A4%D7%A1%D7%92%D7%AA%20%D7%90%D7%95%D7%A0%D7%95" target="_blank" class="card-tag" style="cursor:pointer;background:var(--p500);color:#fff;display:flex;align-items:center;gap:.3rem;"><i class="fab fa-whatsapp"></i> לפרטים</a>
+      </div>
+    </div>
+
+    <!-- נכס 4: א.ד גורדון 13 קריית אונו -->
+    <div class="card" data-aos="fade-up" data-aos-delay="100"
+      data-type="apartment" data-status="sale" data-price="0" data-beds="5" data-loc="קריית אונו">
+      <div class="card-img">
+        <div class="swiper card-swiper">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide"><img src="images/gordon/1.jpg" alt="א.ד גורדון 13"/></div>
+            <div class="swiper-slide"><img src="images/gordon/2.jpg" alt="א.ד גורדון 13"/></div>
+            <div class="swiper-slide"><img src="images/gordon/3.jpg" alt="א.ד גורדון 13"/></div>
+            <div class="swiper-slide"><img src="images/gordon/4.jpg" alt="א.ד גורדון 13"/></div>
+            <div class="swiper-slide"><img src="images/gordon/5.jpg" alt="א.ד גורדון 13"/></div>
+            <div class="swiper-slide"><img src="images/gordon/6.jpg" alt="א.ד גורדון 13"/></div>
+            <div class="swiper-slide"><img src="images/gordon/7.jpg" alt="א.ד גורדון 13"/></div>
+            <div class="swiper-slide"><img src="images/gordon/8.jpg" alt="א.ד גורדון 13"/></div>
+            <div class="swiper-slide"><img src="images/gordon/9.jpg" alt="א.ד גורדון 13"/></div>
+            <div class="swiper-slide"><img src="images/gordon/10.jpg" alt="א.ד גורדון 13"/></div>
+          </div>
+          <div class="swiper-pagination"></div>
+        </div>
+        <span class="card-badge" style="background:linear-gradient(135deg,#b0215f,#8c1548);">בלעדיות ✦</span>
+        <div class="card-actions">
+          <button class="icon-btn fav-btn"><i class="far fa-heart"></i></button>
+          <button class="icon-btn"><i class="fas fa-share-alt"></i></button>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-title" style="font-size:1.15rem;font-weight:800;">א.ד גורדון 13, קריית אונו</div>
+        <div class="card-loc"><i class="fas fa-map-marker-alt" style="color:var(--p400)"></i> שכונת גני אילן, קריית אונו</div>
+        <p style="font-size:.83rem;color:var(--gray);line-height:1.65;margin-bottom:.9rem;">
+          דירת גן ייחודית ברביעייה, במיקום שקט ופסטורלי. 5 חדרים מרווחים, כ-125 מ"ר בנוי, שמורה ומשופצת מהיסוד. חצר מרוצפת גדולה המוקפת צמחייה עשירה ועצי פרי. גמישות במחיר לסגירה מהירה!
+        </p>
+        <div class="card-feats">
+          <span class="feat"><i class="fas fa-bed" style="color:var(--p400)"></i> 5 חדרים</span>
+          <span class="feat"><i class="fas fa-vector-square" style="color:var(--p400)"></i> ~125 מ"ר</span>
+          <span class="feat"><i class="fas fa-leaf" style="color:var(--p400)"></i> חצר + עצי פרי</span>
+          <span class="feat"><i class="fas fa-car" style="color:var(--p400)"></i> חניה בטאבו</span>
+          <span class="feat"><i class="fas fa-shield-alt" style="color:var(--p400)"></i> מקלט צמוד</span>
+          <span class="feat"><i class="fas fa-tools" style="color:var(--p400)"></i> משופצת מהיסוד</span>
+        </div>
+      </div>
+      <div class="card-footer">
+        <div class="agent-mini">
+          <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=80&q=80" alt="סוכן"/>
+          <span>נועם ליז איינמר</span>
+        </div>
+        <a href="https://wa.me/972525402401?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%A0%D7%95%D7%A2%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%9C%D7%92%D7%91%D7%99%20%D7%94%D7%A0%D7%9B%D7%A1%20%D7%91%D7%A8%D7%97%D7%95%D7%91%20%D7%90.%D7%93%20%D7%92%D7%95%D7%A8%D7%93%D7%95%D7%9F%2013%20%D7%A7%D7%A8%D7%99%D7%99%D7%AA%20%D7%90%D7%95%D7%A0%D7%95" target="_blank" class="card-tag" style="cursor:pointer;background:var(--p500);color:#fff;display:flex;align-items:center;gap:.3rem;"><i class="fab fa-whatsapp"></i> לפרטים</a>
+      </div>
+    </div>
+
+    <!-- נכס 5: קפלן קריית אונו -->
+    <div class="card" data-aos="fade-up" data-aos-delay="0"
+      data-type="apartment" data-status="sale" data-price="0" data-beds="5" data-loc="קריית אונו">
+      <div class="card-img">
+        <div class="swiper card-swiper">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide"><img src="images/kaplan/1.jpg" alt="קפלן קריית אונו"/></div>
+            <div class="swiper-slide"><img src="images/kaplan/2.jpg" alt="קפלן קריית אונו"/></div>
+            <div class="swiper-slide"><img src="images/kaplan/3.jpg" alt="קפלן קריית אונו"/></div>
+            <div class="swiper-slide"><img src="images/kaplan/4.jpg" alt="קפלן קריית אונו"/></div>
+            <div class="swiper-slide"><img src="images/kaplan/5.jpg" alt="קפלן קריית אונו"/></div>
+          </div>
+          <div class="swiper-pagination"></div>
+        </div>
+        <span class="card-badge" style="background:linear-gradient(135deg,#b0215f,#8c1548);">בלעדיות ✦</span>
+        <div class="card-actions">
+          <button class="icon-btn fav-btn"><i class="far fa-heart"></i></button>
+          <button class="icon-btn"><i class="fas fa-share-alt"></i></button>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-title" style="font-size:1.15rem;font-weight:800;">קפלן, קריית אונו הוותיקה</div>
+        <div class="card-loc"><i class="fas fa-map-marker-alt" style="color:var(--p400)"></i> קריית אונו הוותיקה</div>
+        <p style="font-size:.83rem;color:var(--gray);line-height:1.65;margin-bottom:.9rem;">
+          דירת גג מרווחת ושמורה ברביעייה, 5 חדרים, כ-163 מ"ר בנוי עם מרפסת ענקית של 56 מ"ר. זכויות בנייה, גינה קדמית מטופחת וחניה בקדמת הבית. נכס מלא בפוטנציאל — הורדת מחיר לסגירה מהירה!
+        </p>
+        <div class="card-feats">
+          <span class="feat"><i class="fas fa-bed" style="color:var(--p400)"></i> 5 חדרים</span>
+          <span class="feat"><i class="fas fa-vector-square" style="color:var(--p400)"></i> ~163 מ"ר</span>
+          <span class="feat"><i class="fas fa-solar-panel" style="color:var(--p400)"></i> מרפסת 56 מ"ר</span>
+          <span class="feat"><i class="fas fa-car" style="color:var(--p400)"></i> חניה</span>
+          <span class="feat"><i class="fas fa-leaf" style="color:var(--p400)"></i> גינה קדמית</span>
+          <span class="feat"><i class="fas fa-drafting-compass" style="color:var(--p400)"></i> זכויות בנייה</span>
+        </div>
+      </div>
+      <div class="card-footer">
+        <div class="agent-mini">
+          <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=80&q=80" alt="סוכן"/>
+          <span>נועם ליז איינמר</span>
+        </div>
+        <a href="https://wa.me/972525402401?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%A0%D7%95%D7%A2%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%9C%D7%92%D7%91%D7%99%20%D7%94%D7%A0%D7%9B%D7%A1%20%D7%91%D7%A8%D7%97%D7%95%D7%91%20%D7%A7%D7%A4%D7%9C%D7%9F%20%D7%A7%D7%A8%D7%99%D7%99%D7%AA%20%D7%90%D7%95%D7%A0%D7%95"
+           target="_blank" class="card-tag"
+           style="cursor:pointer;background:var(--p500);color:#fff;display:flex;align-items:center;gap:.3rem;">
+          <i class="fab fa-whatsapp"></i> לפרטים
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ STATS BAND ══ -->
+<div class="stats-band">
+  <div class="stats-inner">
+    <div class="stat-item" data-aos="fade-up">
+      <span class="icon">🏠</span>
+      <span class="num" data-target="500" data-suffix="+">0</span>
+      <span class="label">נכסים שנמכרו</span>
+    </div>
+    <div class="stat-item" data-aos="fade-up" data-aos-delay="100">
+      <span class="icon">😊</span>
+      <span class="num" data-target="98" data-suffix="%">0</span>
+      <span class="label">שביעות רצון לקוחות</span>
+    </div>
+    <div class="stat-item" data-aos="fade-up" data-aos-delay="200">
+      <span class="icon">🏆</span>
+      <span class="num" data-target="15" data-suffix="+">0</span>
+      <span class="label">שנות ניסיון</span>
+    </div>
+    <div class="stat-item" data-aos="fade-up" data-aos-delay="300">
+      <span class="icon">💎</span>
+      <span class="num" data-target="2" data-prefix="₪" data-suffix=" מיליארד+">0</span>
+      <span class="label">בנפח עסקאות</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CALCULATOR ══ -->
+<section id="calc">
+  <div class="sec-head" data-aos="fade-up">
+    <div>
+      <p class="sec-label">✦ כלים חכמים</p>
+      <h2 class="sec-title">מחשבון משכנתא</h2>
+      <p class="sec-sub">חשבו את ההחזר החודשי שלכם בשניות.</p>
+    </div>
+  </div>
+  <div class="calc-wrap">
+    <div class="calc-form" data-aos="fade-right">
+      <h3>פרטי ההלוואה</h3>
+      <div class="range-group">
+        <label>מחיר הנכס <span id="price-val">₪3,000,000</span></label>
+        <input type="range" id="prop-price" min="500000" max="15000000" step="50000" value="3000000"/>
+      </div>
+      <div class="range-group">
+        <label>הון עצמי <span id="dp-val">30%</span></label>
+        <input type="range" id="down-pct" min="10" max="60" step="5" value="30"/>
+      </div>
+      <div class="range-group">
+        <label>תקופת ההלוואה <span id="term-val">25 שנה</span></label>
+        <input type="range" id="loan-term" min="5" max="30" step="5" value="25"/>
+      </div>
+      <div class="range-group">
+        <label>ריבית שנתית <span id="rate-val">4.5%</span></label>
+        <input type="range" id="interest" min="2" max="10" step="0.1" value="4.5"/>
+      </div>
+    </div>
+    <div class="calc-result" data-aos="fade-left">
+      <h3>ההערכה שלכם</h3>
+      <div class="monthly-big">
+        <div class="num" id="monthly-payment">₪0</div>
+        <div class="sub">החזר חודשי משוער</div>
+      </div>
+      <div class="result-row"><span class="rlabel">מחיר הנכס</span><span class="rval" id="r-price">₪3,000,000</span></div>
+      <div class="result-row"><span class="rlabel">הון עצמי</span><span class="rval" id="r-dp">₪900,000</span></div>
+      <div class="result-row"><span class="rlabel">סכום ההלוואה</span><span class="rval" id="r-loan">₪2,100,000</span></div>
+      <div class="result-row"><span class="rlabel">סה"כ ריבית</span><span class="rval" id="r-interest">—</span></div>
+      <div class="result-row"><span class="rlabel">עלות כוללת</span><span class="rval" id="r-total">—</span></div>
+      <a href="#contact" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:1.5rem;">
+        <i class="fas fa-envelope"></i> קבלו אישור עקרוני
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ WHY US ══ -->
+<section id="why">
+  <div class="sec-head" data-aos="fade-up">
+    <div>
+      <p class="sec-label">✦ למה לבחור בנו</p>
+      <h2 class="sec-title">ההבדל של פרינסס נועם</h2>
+      <p class="sec-sub">אנחנו משלבים ידע שוק עמוק עם ליווי אישי — כי כל עסקה היא הרבה יותר מעסקה.</p>
+    </div>
+  </div>
+  <div class="why-grid">
+    <div class="why-card" data-aos="fade-up" data-aos-delay="0">
+      <div class="why-icon">💎</div>
+      <h3>פורטפוליו פרמיום</h3>
+      <p>גישה בלעדית לנכסים מחוץ לשוק ולרישומים ראשוניים שלא תמצאו בשום מקום אחר.</p>
+    </div>
+    <div class="why-card" data-aos="fade-up" data-aos-delay="100">
+      <div class="why-icon">🏡</div>
+      <h3>ייעוץ אישי</h3>
+      <p>יועצים ייעודיים שמקשיבים קודם — ואז מתאימים לכם את הנכס המושלם לצרכים ולתקציב.</p>
+    </div>
+    <div class="why-card" data-aos="fade-up" data-aos-delay="200">
+      <div class="why-icon">📊</div>
+      <h3>אינטליגנציה שוקית</h3>
+      <p>ניתוח שכונות מעמיק, מגמות מחירים ותחזיות להשקעה — לקבלת החלטות בטוחות.</p>
+    </div>
+    <div class="why-card" data-aos="fade-up" data-aos-delay="300">
+      <div class="why-icon">🔑</div>
+      <h3>שירות מקצה לקצה</h3>
+      <p>עורכי דין, משכנתאות, שיפוצים — הכל תחת קורת גג אחת, מהצפייה הראשונה ועד מסירת המפתח.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ GALLERY ══ -->
+<section id="gallery">
+  <div class="sec-head" data-aos="fade-up">
+    <div>
+      <p class="sec-label">✦ גלריית נכסים</p>
+      <h2 class="sec-title">הצצה לחיי<br/>יוקרה אמיתיים</h2>
+    </div>
+  </div>
+  <div class="masonry" data-aos="fade-up" data-aos-delay="100">
+    <div class="masonry-item tall wide">
+      <img src="images/rabin/1.jpg" alt="יצחק רבין 28"/>
+      <div class="moverlay"><i class="fas fa-search-plus"></i></div>
+    </div>
+    <div class="masonry-item">
+      <img src="images/charmon/1.jpg" alt="חרמון 9"/>
+      <div class="moverlay"><i class="fas fa-search-plus"></i></div>
+    </div>
+    <div class="masonry-item">
+      <img src="images/yehoshua/3.jpg" alt="יהושוע באום 6"/>
+      <div class="moverlay"><i class="fas fa-search-plus"></i></div>
+    </div>
+    <div class="masonry-item">
+      <img src="images/rabin/3.jpg" alt="יצחק רבין 28"/>
+      <div class="moverlay"><i class="fas fa-search-plus"></i></div>
+    </div>
+    <div class="masonry-item">
+      <img src="images/yehoshua/2.jpg" alt="יהושוע באום 6"/>
+      <div class="moverlay"><i class="fas fa-search-plus"></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TESTIMONIALS ══ -->
+<section id="testimonials">
+  <div class="sec-head" data-aos="fade-up">
+    <div>
+      <p class="sec-label">✦ סיפורי לקוחות</p>
+      <h2 class="sec-title">מה הלקוחות שלנו אומרים</h2>
+    </div>
+  </div>
+  <div class="swiper tswiper" data-aos="fade-up" data-aos-delay="100">
+    <div class="swiper-wrapper">
+      <div class="swiper-slide">
+        <div class="tcard">
+          <div class="stars">★★★★★</div>
+          <p>"פרינסס נועם מצאה לנו את הפנטהאוס שחלמנו עליו בתל אביב תוך פחות משלושה שבועות. הצוות היה מקצועי, חם ועשה את כל התהליך פשוט להפליא."</p>
+          <div class="tauthor">
+            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=80&q=80" alt="לקוחה"/>
+            <div><div class="tname">מאיה כהן</div><div class="trole">רוכשת פנטהאוס, תל אביב</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="swiper-slide">
+        <div class="tcard">
+          <div class="stars">★★★★★</div>
+          <p>"כמשקיע רציני, אני זקוק לנתוני שוק מדויקים. פרינסס נועם סיפקה לי תובנות שלא מצאתי בשום מקום אחר ועזרה לי לסגור עסקה יוצאת דופן."</p>
+          <div class="tauthor">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&q=80" alt="לקוח"/>
+            <div><div class="tname">דוד לוי</div><div class="trole">משקיע נדל"ן, הרצליה</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="swiper-slide">
+        <div class="tcard">
+          <div class="stars">★★★★★</div>
+          <p>"מכירת בית המשפחה שלנו הייתה מטלטלת רגשית. הצוות של נועם טיפל בכל פרט בקפידה ובמסירות — ומכר ב-12% מעל המחיר המבוקש."</p>
+          <div class="tauthor">
+            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=80&q=80" alt="לקוחה"/>
+            <div><div class="tname">שירה בן-דוד</div><div class="trole">מוכרת בית, סביון</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="swiper-slide">
+        <div class="tcard">
+          <div class="stars">★★★★★</div>
+          <p>"מהשיחה הראשונה ועד מסירת המפתח — חוויה חלקה לחלוטין. עבדתי עם סוכויות רבות — פרינסס נועם היא כיתה בפני עצמה."</p>
+          <div class="tauthor">
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&q=80" alt="לקוח"/>
+            <div><div class="tname">רונן מזרחי</div><div class="trole">רוכש וילה, קיסריה</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="swiper-pagination"></div>
+  </div>
+</section>
+
+<!-- ══ TEAM ══ -->
+<section id="team">
+  <div class="sec-head" data-aos="fade-up">
+    <div>
+      <p class="sec-label">✦ הצוות שלנו</p>
+      <h2 class="sec-title">המומחים מאחורי<br/>כל עסקה</h2>
+    </div>
+  </div>
+  <div class="team-grid">
+    <div class="team-card" data-aos="fade-up" data-aos-delay="0">
+      <div class="team-img">
+        <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=200&q=80" alt="נועם"/>
+        <div class="team-overlay">
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+      <h3>נועם ליז איינמר</h3>
+      <span>מייסדת ומנכ"לית</span>
+    </div>
+    <div class="team-card" data-aos="fade-up" data-aos-delay="100">
+      <div class="team-img">
+        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&q=80" alt="תמר"/>
+        <div class="team-overlay">
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+      <h3>תמר כהן</h3>
+      <span>סוכנת בכירה</span>
+    </div>
+    <div class="team-card" data-aos="fade-up" data-aos-delay="200">
+      <div class="team-img">
+        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&q=80" alt="דניאל"/>
+        <div class="team-overlay">
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+      <h3>דניאל בר</h3>
+      <span>יועץ השקעות</span>
+    </div>
+    <div class="team-card" data-aos="fade-up" data-aos-delay="300">
+      <div class="team-img">
+        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=200&q=80" alt="שירה"/>
+        <div class="team-overlay">
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+      <h3>שירה מזרחי</h3>
+      <span>מומחית נכסי יוקרה</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CONTACT ══ -->
+<section id="contact" style="text-align:center;">
+  <div data-aos="fade-up">
+    <p class="sec-label">✦ צרו קשר</p>
+    <h2 class="sec-title">מעוניינים בנכס?<br/>דברו איתנו עכשיו</h2>
+    <p class="sec-sub" style="margin:0 auto 2.5rem;max-width:460px;">לחצו על הכפתור ונועם ליז תחזור אליכם בהקדם עם כל הפרטים</p>
+    <a href="https://wa.me/972525402401?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%A0%D7%95%D7%A2%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%9C%D7%92%D7%91%D7%99%20%D7%94%D7%A0%D7%9B%D7%A1%D7%99%D7%9D%20%D7%A9%D7%9C%D7%9A"
+       target="_blank"
+       style="display:inline-flex;align-items:center;gap:.8rem;background:#25D366;color:#fff;padding:1.1rem 3rem;border-radius:50px;font-size:1.15rem;font-weight:700;box-shadow:0 8px 28px rgba(37,211,102,.4);transition:all .3s;text-decoration:none;">
+      <i class="fab fa-whatsapp" style="font-size:1.5rem;"></i>
+      שלחו הודעה בוואטסאפ
+    </a>
+    <p style="margin-top:1.2rem;font-size:.85rem;color:var(--gray);">
+      <i class="fas fa-clock" style="color:var(--p400)"></i> זמין א'–ה' 09:00–18:00 · ו' 09:00–13:00
+    </p>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="flogo">Princess Noam</div>
+      <p class="fabout">סוכנות נדל"ן מובילה המתמחה בנכסי יוקרה למגורים ולהשקעה ברחבי ישראל — מאז 2010.</p>
+      <div class="socials">
+        <a class="soc" href="#"><i class="fab fa-facebook-f"></i></a>
+        <a class="soc" href="#"><i class="fab fa-instagram"></i></a>
+        <a class="soc" href="#"><i class="fab fa-linkedin-in"></i></a>
+        <a class="soc" href="#"><i class="fab fa-tiktok"></i></a>
+      </div>
+    </div>
+    <div class="fcol">
+      <h4>נכסים</h4>
+      <ul>
+        <li><a href="#">למכירה</a></li>
+        <li><a href="#">להשכרה</a></li>
+        <li><a href="#">פרויקטים חדשים</a></li>
+        <li><a href="#">מסחרי</a></li>
+        <li><a href="#">השקעות</a></li>
+      </ul>
+    </div>
+    <div class="fcol">
+      <h4>החברה</h4>
+      <ul>
+        <li><a href="#">אודות</a></li>
+        <li><a href="#">הצוות שלנו</a></li>
+        <li><a href="#">דרושים</a></li>
+        <li><a href="#">פרסומות</a></li>
+        <li><a href="#">בלוג</a></li>
+      </ul>
+    </div>
+    <div class="fcol">
+      <h4>מידע שימושי</h4>
+      <ul>
+        <li><a href="#">דוחות שוק</a></li>
+        <li><a href="#calc">מחשבון משכנתא</a></li>
+        <li><a href="#">מדריך לרוכשים</a></li>
+        <li><a href="#">מדיניות פרטיות</a></li>
+        <li><a href="#">תנאי שימוש</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 פרינסס נועם נדל"ן. כל הזכויות שמורות.</span>
+    <span style="color:var(--p400)">נעשה באהבה ♡ בתל אביב</span>
+  </div>
+</footer>
+
+<!-- ══ FABs ══ -->
+<div class="fab-group">
+  <button class="fab fab-top" id="fab-top" title="חזרה למעלה"><i class="fas fa-chevron-up"></i></button>
+  <a class="fab fab-wa" href="https://wa.me/972525402401?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%A0%D7%95%D7%A2%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%9C%D7%92%D7%91%D7%99%20%D7%94%D7%A0%D7%9B%D7%A1%D7%99%D7%9D%20%D7%A9%D7%9C%D7%9A" target="_blank" title="וואטסאפ"><i class="fab fa-whatsapp"></i></a>
+  <button class="fab fab-chat" id="fab-chat" title="צ'אט חי"><i class="fas fa-comment-dots"></i></button>
+</div>
+
+<!-- ══ CHAT WIDGET ══ -->
+<div class="chat-widget" id="chat-widget">
+  <div class="chat-head">
+    <div class="chat-avatar"><img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=80&q=80" alt="נועם"/></div>
+    <div class="chat-head-info">
+      <div class="cname">נועם ליז איינמר</div>
+      <div class="cstatus">מחובר עכשיו</div>
+    </div>
+    <button class="chat-close" id="chat-close"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="chat-messages" id="chat-messages">
+    <div class="cmsg bot">👋 שלום! אני נועם. איך אוכל לעזור לכם למצוא את הנכס המושלם?</div>
+  </div>
+  <div class="chat-quick" id="quick-btns">
+    <button class="qbtn">🏠 נכסים</button>
+    <button class="qbtn">💰 הערכת מחיר</button>
+    <button class="qbtn">📅 קביעת סיור</button>
+    <button class="qbtn">📞 התקשרו אלינו</button>
+  </div>
+  <div class="chat-input-row">
+    <input type="text" id="chat-input" placeholder="כתבו הודעה…"/>
+    <button class="chat-send" id="chat-send"><i class="fas fa-paper-plane"></i></button>
+  </div>
+</div>
+
+<!-- ══ POPUP ══ -->
+<div class="popup-overlay" id="popup">
+  <div class="popup" style="position:relative">
+    <button class="popup-close" id="popup-close"><i class="fas fa-times"></i></button>
+    <div class="popup-img">
+      <img src="https://images.unsplash.com/photo-1600607687939-ce8a6d8df9b3?w=600&q=80" alt="הצעה"/>
+    </div>
+    <div class="popup-body">
+      <h3>🎉 הצעה בלעדית</h3>
+      <p>קבלו את <strong>דוח שוק הנדל"ן הישראלי 2026</strong> בחינם — מגמות, אזורי השקעה חמים ותחזיות מחירים.</p>
+      <div class="popup-input">
+        <input type="email" placeholder="הכניסו אימייל…"/>
+        <button class="btn btn-primary" style="padding:.7rem 1.2rem;border-radius:10px;font-size:.85rem;white-space:nowrap">קבלו חינם</button>
+      </div>
+      <span class="popup-dismiss" id="popup-dismiss">לא תודה, אולי בפעם אחרת</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══ LIGHTBOX ══ -->
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" id="lb-close"><i class="fas fa-times"></i></button>
+  <img id="lb-img" src="" alt="גלריה"/>
+</div>
+
+<!-- ════ SCRIPTS ════ -->
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+AOS.init({once:true,duration:700,offset:60});
+
+/* Hero Swiper */
+new Swiper('.hero-swiper',{
+  loop:true,autoplay:{delay:5000,disableOnInteraction:false},
+  effect:'fade',fadeEffect:{crossFade:true},
+  pagination:{el:'.hero-swiper .swiper-pagination',clickable:true},
+  navigation:{nextEl:'.hero-swiper .swiper-button-next',prevEl:'.hero-swiper .swiper-button-prev'},
+  speed:1000
+});
+
+/* Card Swipers */
+document.querySelectorAll('.card-swiper').forEach(el=>{
+  new Swiper(el,{
+    loop:true,
+    autoplay:{delay:3000,disableOnInteraction:false},
+    pagination:{el:el.querySelector('.swiper-pagination'),clickable:true},
+    speed:600
+  });
+});
+
+/* Testimonial Swiper */
+new Swiper('.tswiper',{
+  loop:true,autoplay:{delay:4500},
+  slidesPerView:1,spaceBetween:24,
+  breakpoints:{700:{slidesPerView:2},1100:{slidesPerView:3}},
+  pagination:{el:'.tswiper .swiper-pagination',clickable:true},
+  speed:700
+});
+
+/* Scroll Progress */
+window.addEventListener('scroll',()=>{
+  const el=document.getElementById('progress-bar');
+  const h=document.body.scrollHeight-window.innerHeight;
+  el.style.width=(window.scrollY/h*100)+'%';
+});
+
+/* Nav Shrink + Back-to-Top */
+const nav=document.getElementById('navbar');
+const fabTop=document.getElementById('fab-top');
+window.addEventListener('scroll',()=>{
+  nav.classList.toggle('scrolled',window.scrollY>80);
+  fabTop.classList.toggle('show',window.scrollY>400);
+});
+fabTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+/* Filter Chips */
+document.querySelectorAll('.chip').forEach(chip=>{
+  chip.addEventListener('click',()=>{
+    document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+    chip.classList.add('active');
+    const f=chip.dataset.filter;
+    document.querySelectorAll('#listings-grid .card').forEach(card=>{
+      const show=f==='all'||card.dataset.type===f||card.dataset.status===f;
+      card.style.display=show?'':'none';
+    });
+  });
+});
+
+/* Smart Search */
+document.getElementById('search-trigger').addEventListener('click',runSearch);
+['loc-input','type-filter','price-filter','beds-filter'].forEach(id=>{
+  document.getElementById(id).addEventListener('input',runSearch);
+  document.getElementById(id).addEventListener('change',runSearch);
+});
+function runSearch(){
+  const loc=document.getElementById('loc-input').value.toLowerCase();
+  const type=document.getElementById('type-filter').value;
+  const price=document.getElementById('price-filter').value;
+  const beds=parseInt(document.getElementById('beds-filter').value)||0;
+  let count=0;
+  document.querySelectorAll('#listings-grid .card').forEach(card=>{
+    const matchLoc=!loc||card.dataset.loc.toLowerCase().includes(loc);
+    const matchType=!type||card.dataset.type===type;
+    const matchBeds=!beds||parseInt(card.dataset.beds)>=beds;
+    const cPrice=parseInt(card.dataset.price);
+    let matchPrice=true;
+    if(price==='1')matchPrice=cPrice<=1000000;
+    if(price==='2')matchPrice=cPrice>1000000&&cPrice<=3000000;
+    if(price==='3')matchPrice=cPrice>3000000&&cPrice<=6000000;
+    if(price==='4')matchPrice=cPrice>6000000;
+    const show=matchLoc&&matchType&&matchBeds&&matchPrice;
+    card.style.display=show?'':'none';
+    if(show)count++;
+  });
+  const cnt=document.getElementById('search-count');
+  if(loc||type||price||beds){
+    cnt.textContent=`נמצאו ${count} נכסים התואמים את החיפוש שלכם`;
+    cnt.style.color=count?'var(--p600)':'#ef4444';
+  }else{cnt.textContent='';}
+}
+
+/* Search Tabs */
+document.querySelectorAll('.stab').forEach(tab=>{
+  tab.addEventListener('click',()=>{
+    document.querySelectorAll('.stab').forEach(t=>t.classList.remove('active'));
+    tab.classList.add('active');
+  });
+});
+
+/* Animated Counters */
+const counters=document.querySelectorAll('.stat-item .num[data-target]');
+const cObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(!e.isIntersecting)return;
+    const el=e.target,target=parseInt(el.dataset.target);
+    const prefix=el.dataset.prefix||'',suffix=el.dataset.suffix||'';
+    let start=0;const step=target/60;
+    const t=setInterval(()=>{
+      start=Math.min(start+step,target);
+      el.textContent=prefix+Math.floor(start)+suffix;
+      if(start>=target)clearInterval(t);
+    },16);
+    cObs.unobserve(el);
+  });
+},{threshold:.5});
+counters.forEach(c=>cObs.observe(c));
+
+/* Mortgage Calculator */
+function fmt(n){return'₪'+Math.round(n).toLocaleString('he-IL');}
+function calcMortgage(){
+  const P=parseInt(document.getElementById('prop-price').value);
+  const dpPct=parseInt(document.getElementById('down-pct').value)/100;
+  const years=parseInt(document.getElementById('loan-term').value);
+  const r=parseFloat(document.getElementById('interest').value)/100/12;
+  const n=years*12;
+  const dp=P*dpPct,L=P-dp;
+  const monthly=L*(r*Math.pow(1+r,n))/(Math.pow(1+r,n)-1);
+  const totalPay=monthly*n,totalInterest=totalPay-L;
+  document.getElementById('price-val').textContent=fmt(P);
+  document.getElementById('dp-val').textContent=document.getElementById('down-pct').value+'%';
+  document.getElementById('term-val').textContent=document.getElementById('loan-term').value+' שנה';
+  document.getElementById('rate-val').textContent=document.getElementById('interest').value+'%';
+  document.getElementById('monthly-payment').textContent=fmt(monthly);
+  document.getElementById('r-price').textContent=fmt(P);
+  document.getElementById('r-dp').textContent=fmt(dp);
+  document.getElementById('r-loan').textContent=fmt(L);
+  document.getElementById('r-interest').textContent=fmt(totalInterest);
+  document.getElementById('r-total').textContent=fmt(totalPay);
+  ['prop-price','down-pct','loan-term','interest'].forEach(id=>{
+    const inp=document.getElementById(id);
+    inp.style.setProperty('--pct',((inp.value-inp.min)/(inp.max-inp.min)*100)+'%');
+  });
+}
+['prop-price','down-pct','loan-term','interest'].forEach(id=>{
+  document.getElementById(id).addEventListener('input',calcMortgage);
+});
+calcMortgage();
+
+/* Fav Buttons */
+document.querySelectorAll('.fav-btn').forEach(btn=>{
+  btn.addEventListener('click',e=>{
+    e.stopPropagation();
+    const icon=btn.querySelector('i');
+    icon.classList.toggle('far');icon.classList.toggle('fas');
+    btn.classList.toggle('liked');
+  });
+});
+
+/* Gallery Lightbox */
+const lb=document.getElementById('lightbox'),lbImg=document.getElementById('lb-img');
+document.querySelectorAll('.masonry-item img').forEach(img=>{
+  img.addEventListener('click',()=>{lbImg.src=img.src;lb.classList.add('show');});
+});
+document.getElementById('lb-close').addEventListener('click',()=>lb.classList.remove('show'));
+lb.addEventListener('click',e=>{if(e.target===lb)lb.classList.remove('show');});
+
+/* Chat Bot */
+const chatWidget=document.getElementById('chat-widget');
+const chatMessages=document.getElementById('chat-messages');
+document.getElementById('fab-chat').addEventListener('click',()=>chatWidget.classList.toggle('open'));
+document.getElementById('chat-close').addEventListener('click',()=>chatWidget.classList.remove('open'));
+
+const botReplies={
+  'נכסים':'יש לנו 6 נכסים מובחרים כרגע! גללו למעלה לראות אותם, או ספרו לי איזה סוג נכס מעניין אתכם 🏠',
+  'מחיר':'אשמח לעזור בהערכה! באיזה אזור וסוג נכס מדובר? הנכסים שלנו נעים בין ₪2M ל-₪9.5M.',
+  'סיור':'אשמח לתאם סיור! מה התאריך המועדף עליכם? 📅',
+  'התקשרו':'ניתן להגיע אלינו ישירות: 03-555-0199 או למלא את טופס יצירת הקשר למטה ☎️',
+  'default':'תודה על פנייתכם! אחד מהסוכנים שלנו יחזור אליכם בהקדם. ניתן גם להתקשר: 03-555-0199 🌸'
+};
+function addMsg(text,type){
+  const div=document.createElement('div');
+  div.className='cmsg '+type;div.textContent=text;
+  chatMessages.appendChild(div);
+  chatMessages.scrollTop=chatMessages.scrollHeight;
+}
+function botReply(text){
+  const key=Object.keys(botReplies).find(k=>text.includes(k))||'default';
+  setTimeout(()=>addMsg(botReplies[key],'bot'),700);
+}
+document.getElementById('chat-send').addEventListener('click',sendMsg);
+document.getElementById('chat-input').addEventListener('keydown',e=>{if(e.key==='Enter')sendMsg();});
+function sendMsg(){
+  const inp=document.getElementById('chat-input');
+  const val=inp.value.trim();if(!val)return;
+  addMsg(val,'user');inp.value='';
+  document.getElementById('quick-btns').style.display='none';
+  botReply(val);
+}
+document.querySelectorAll('.qbtn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const text=btn.textContent.replace(/^.\s/,'');
+    addMsg(text,'user');
+    document.getElementById('quick-btns').style.display='none';
+    botReply(text);
+  });
+});
+
+/* Timed Popup - disabled */
+document.getElementById('popup-close').addEventListener('click',()=>document.getElementById('popup').classList.remove('show'));
+document.getElementById('popup-dismiss').addEventListener('click',()=>document.getElementById('popup').classList.remove('show'));
+
+/* Contact Form */
+document.getElementById('submit-btn').addEventListener('click',e=>{
+  e.preventDefault();
+  const btn=e.currentTarget;
+  btn.innerHTML='<i class="fas fa-check"></i> ההודעה נשלחה!';
+  btn.style.background='linear-gradient(135deg,#4ade80,#16a34a)';
+  setTimeout(()=>{
+    btn.innerHTML='<i class="fas fa-paper-plane"></i> שליחת הודעה';
+    btn.style.background='';
+  },3500);
+});
+
+/* Hamburger */
+document.getElementById('ham').addEventListener('click',()=>{
+  const links=document.querySelector('.nav-links');
+  if(links.style.display==='flex'){links.style.cssText='';}
+  else{links.style.cssText='display:flex;flex-direction:column;position:fixed;top:76px;right:0;left:0;background:#fff;padding:1.5rem 2rem 2rem;box-shadow:0 10px 40px rgba(0,0,0,.1);z-index:999;';}
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Start-Process \"C:\\\\Users\\\\maxai\\\\������� ����\\\\index.html\")",
+      "WebSearch",
+      "Read(//c/Users/maxai/AppData/Roaming/Claude/local-agent-mode-sessions/skills-plugin/9f84a7ac-bc8b-4bea-ae4e-a7e31fb5367b/850915b2-352b-44e7-a2d1-9cb9784b3350/skills/docx/**)",
+      "Bash(extract-text \"C:\\\\Users\\\\maxai\\\\OneDrive\\\\Desktop\\\\נכסים נועם\\\\יהושוע באום 6 קריית אונו\\\\פירוט דירוה.docx\")",
+      "Bash(python \"C:\\\\Users\\\\maxai\\\\AppData\\\\Roaming\\\\Claude\\\\local-agent-mode-sessions\\\\skills-plugin\\\\9f84a7ac-bc8b-4bea-ae4e-a7e31fb5367b\\\\850915b2-352b-44e7-a2d1-9cb9784b3350\\\\skills\\\\docx\\\\scripts\\\\office\\\\unpack.py\" \"C:\\\\Users\\\\maxai\\\\OneDrive\\\\Desktop\\\\נכסים נועם\\\\יהושוע באום 6 קריית אונו\\\\פירוט דירוה.docx\" \"C:\\\\Users\\\\maxai\\\\פרוייקט נועם\\\\docx_unpacked\")",
+      "Bash(mkdir -p \"C:\\\\Users\\\\maxai\\\\.claude\\\\skills\\\\add-property\")",
+      "PowerShell($env:PATH += \";C:\\\\Program Files\\\\GitHub CLI\"; gh auth login --web --git-protocol https 2>&1)",
+      "PowerShell(Get-ChildItem \"$env:LOCALAPPDATA\\\\Programs\",\"C:\\\\Program Files\",\"C:\\\\Program Files \\(x86\\)\" -Recurse -Filter \"gh.exe\" -ErrorAction SilentlyContinue | Select-Object -First 5 FullName)"
+    ]
+  }
+}
